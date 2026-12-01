@@ -159,7 +159,7 @@ src/
               inject.ts (custom text, test profiles), selectors.ts, coach.ts (panel bridge)
   shared/     pure logic: types, tuning, keystats, diagnose, corpus, profile, progress, planner, generator,
               practice-model, layout, util
-  coach/      the Coach panel: index.html, coach.ts, trend.ts, coach.css
+  coach/      the Coach panel: index.html, coach.ts, dom.ts, trend.ts, coach.css
 test/
   unit/       vitest specs
   e2e/        Playwright specs and helpers.ts (fixtures, composite screenshots)
