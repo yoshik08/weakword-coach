@@ -1,14 +1,54 @@
-# Weakword Coach
-
-Weakword Coach is a Windows Electron app that wraps the real [monkeytype.com](https://monkeytype.com). All credit for the typing test itself goes to Monkeytype's creator, **Miodec**, and its [open-source contributors](https://github.com/monkeytypegame/monkeytype/graphs/contributors); this is an independent add-on, not affiliated with them. Standard tests behave exactly as on the site and sync to your account as usual. On top of that it adds a coach. The coach learns what slows you down from your ordinary tests, trains it in short practice sessions that run in Monkeytype itself, and shows on every ordinary result whether your actual wpm has moved since coaching began.
-
-Everything lives in one window. The Coach opens from a button next to Monkeytype's notification bell, and its progress row sits right under the result's wpm and accuracy. Ads are removed.
-
 <p align="center">
-  <img src="docs/screenshots/12-coach-after-session.png" width="720" alt="The Coach panel open over Monkeytype after a session, showing +35 wpm since coaching">
+  <img src="build/icon.png" width="96" alt="Weakword Coach icon">
 </p>
 
-## What it looks like
+<h1 align="center">Weakword Coach</h1>
+
+<p align="center">
+  <a href="https://github.com/yoshik08/weakword-coach/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/yoshik08/weakword-coach?label=version&style=for-the-badge&color=f5f5f7&labelColor=1c1c1e"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-f5f5f7?style=for-the-badge&labelColor=1c1c1e">
+  <img alt="Free" src="https://img.shields.io/badge/price-free-f5f5f7?style=for-the-badge&labelColor=1c1c1e">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-f5f5f7?style=for-the-badge&labelColor=1c1c1e"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yoshik08/weakword-coach/releases/latest"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="#get-started">Get started</a>
+  &nbsp;·&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;·&nbsp;
+  <a href="#faq">FAQ</a>
+  &nbsp;·&nbsp;
+  <a href="#build-from-source">Build from source</a>
+</p>
+
+**Weakword Coach is a typing coach built on top of the real [monkeytype.com](https://monkeytype.com).** It's a Windows app that wraps Monkeytype in one window. Standard tests behave exactly as on the site and sync to your account as usual. On top of that, the Coach learns what slows you down from your ordinary tests, trains it in short practice sessions that run in Monkeytype itself, and shows on every ordinary result whether your actual wpm has moved since coaching began.
+
+All credit for the typing test itself goes to Monkeytype's creator, **Miodec**, and its [open-source contributors](https://github.com/monkeytypegame/monkeytype/graphs/contributors). Weakword Coach is an independent add-on, not affiliated with them.
+
+<p align="center">
+  <img src="docs/screenshots/12-coach-after-session.png" width="100%" alt="The Coach panel open over Monkeytype after a session, showing +35 wpm since coaching">
+</p>
+
+<table>
+  <tr><td><b>Platform</b></td><td>Windows</td></tr>
+  <tr><td><b>Price</b></td><td>Free and MIT-licensed. No ads (Monkeytype's ads are removed too)</td></tr>
+  <tr><td><b>Needs</b></td><td>An internet connection for Monkeytype and the one-time word-list download. A Monkeytype account is optional</td></tr>
+  <tr><td><b>Touches Monkeytype?</b></td><td>Only like a user would. It observes the page and clicks buttons, and never writes Monkeytype's storage, calls its API or alters results</td></tr>
+  <tr><td><b>Your data</b></td><td>Stays on your PC, in one SQLite file. No AI service, no telemetry</td></tr>
+  <tr><td><b>Latest</b></td><td><a href="https://github.com/yoshik08/weakword-coach/releases/latest">0.2.1</a></td></tr>
+</table>
+
+## Features
+
+The Coach opens from a button next to Monkeytype's notification bell, and its progress row sits right under each result's wpm and accuracy.
+
+- **A diagnosis of your weak spots.** Letters, letter pairs and triples, words, capitals, numbers, punctuation and word boundaries, ranked by how much time each one costs you in real tests.
+- **Short practice sessions.** About 6 minutes: slow clean accuracy rounds, speed bursts, a mixed round, then a normal retest in your usual mode, all typed in Monkeytype itself.
+- **Honest progress.** Every ordinary result compares your wpm and accuracy with a baseline frozen before coaching began, shows regressions as well as gains, and calls out a speed gain that cost accuracy.
+- **Follow-ups.** A day after a session, one ordinary test shows whether the change held.
+- **No ads.** Monkeytype's ads and the space they took are removed.
 
 The screenshots are produced by the automated E2E suite: guest sessions, scripted typing and, where noted, fixture history in a throwaway profile. The numbers are not realistic.
 
@@ -21,7 +61,13 @@ The screenshots are produced by the automated E2E suite: guest sessions, scripte
 
 More: [empty Coach](docs/screenshots/02-coach-empty.png), [sparse history](docs/screenshots/05-coach-sparse.png), [heatmap](docs/screenshots/06-coach-heatmap.png), [practice round result](docs/screenshots/08-drill-result.png), [negative delta](docs/screenshots/16-row-negative.png), [next-day follow-up](docs/screenshots/13-result-followup.png).
 
-## Using it
+## Get started
+
+1. **Download** `Weakword-Coach-Setup-0.2.1.exe` from the [latest release](https://github.com/yoshik08/weakword-coach/releases/latest) and run it. The installer isn't code-signed, so Windows SmartScreen may warn: click **More info**, then **Run anyway**.
+2. **Sign in to Monkeytype** inside the app if you want your tests to sync, or keep typing as a guest.
+3. **Take ordinary tests** and follow the steps below.
+
+### Using it
 
 1. Open Weakword Coach and take ordinary Monkeytype tests (time, words or quote) the way you always do.
 2. Each result shows a Coach row under wpm and acc. Before you practice it reads "Baseline 1/3 complete", then 2/3, then "Baseline ready": your baseline is the median of your last 3 tests in that mode.
@@ -33,6 +79,33 @@ More: [empty Coach](docs/screenshots/02-coach-empty.png), [sparse history](docs/
 **Practice my weak spots** in the panel (or Ctrl+Shift+P anywhere) runs a single one-minute round instead of a session. **Review missed words** on a result practices that test's missed and stalled words.
 
 Ctrl+Shift+P belongs to the Coach inside the app. Monkeytype's command line stays on Esc, and the footer key tips say so.
+
+## FAQ
+
+**Does it change my Monkeytype results or my account?**
+No. Standard tests behave exactly as on the site and sync as usual. Weakword Coach never writes Monkeytype's storage, calls its API, reads auth tokens, or posts or alters results. Drill scores never enter your baseline, comparisons or best scores, and Monkeytype itself never ranks custom texts.
+
+**Is this made by Monkeytype?**
+No. It's an independent add-on that loads the real monkeytype.com. It contains none of Monkeytype's source code. If you enjoy it, support Monkeytype itself.
+
+**Does it send my typing anywhere?**
+No. Everything runs offline except Monkeytype itself and the one-time word-list download. There is no AI service and no telemetry. Your history stays in `%APPDATA%\weakword-coach\weakword.db`.
+
+**Does Ctrl+Shift+P still open Monkeytype's command line?**
+Inside the app, Ctrl+Shift+P belongs to the Coach. Monkeytype's command line stays on Esc, and the footer key tips say so.
+
+**Does it work on Mac or Linux?**
+No. It's Windows only, with an unsigned installer.
+
+**The Coach button or row disappeared. What happened?**
+Monkeytype probably changed its markup. See [When Monkeytype changes its markup](#when-monkeytype-changes-its-markup).
+
+## Privacy and safety
+
+- It does not modify Monkeytype's code, write its storage, call its API, read auth tokens, or post or alter results. It observes the DOM and clicks buttons like a user.
+- No AI service and no telemetry. Everything runs offline except Monkeytype itself and the one-time word-list download.
+- Drill scores never enter your baseline, comparisons or best scores. Monkeytype itself never ranks custom texts either.
+- Fixture data from the test suite only ever goes into throwaway profiles.
 
 ## How it works
 
@@ -87,30 +160,27 @@ SQLite in the app's profile (`%APPDATA%\weakword-coach\weakword.db`), schema ver
 
 Every weight, threshold and practice default is in `src/shared/tuning.ts`: pause cut-off, minimum evidence, smoothing, error cost, weak-pattern margins, accuracy floor, pace steps, step durations, filler shares, review intervals, baseline size and follow-up delay.
 
-## What it never does
+## Known limitations
 
-- It does not modify Monkeytype's code, write its storage, call its API, read auth tokens, or post or alter results. It observes the DOM and clicks buttons like a user.
-- No AI service and no telemetry. Everything runs offline except Monkeytype itself and the one-time word-list download.
-- Drill scores never enter your baseline, comparisons or best scores. Monkeytype itself never ranks custom texts either.
-- Fixture data from the test suite only ever goes into throwaway profiles.
+- Layout emulation inside Monkeytype (its `layout` setting) changes which character a key produces, so tests typed with it are kept in their own profile and their per-key data may be off.
+- Quote mode has no corpus frequencies: its diagnosis weights use observed frequencies.
+- Practice rounds and the retest abandon a test in progress, and a practice round reloads the Monkeytype page.
+- The retest can only set standard lengths (time 15/30/60/120, words 10/25/50/100, quote groups) and needs Monkeytype on the profile's language; otherwise it says what to switch.
+- The first practice round needs internet to download the word lists; after that they are cached.
+- Windows only, unsigned installer.
 
-## Setup
+## Build from source
 
 Requirements: Windows, and Node.js 22.12 or newer (Electron 45's tooling needs it).
 
 ```
 npm install
-```
-
-## Run
-
-```
 npm start
 ```
 
-This builds with esbuild and launches Electron with your real profile. If your shell exports `ELECTRON_RUN_AS_NODE` (VS Code's integrated terminal does), unset it first, or Electron will start as plain Node.
+`npm start` builds with esbuild and launches Electron with your real profile. If your shell exports `ELECTRON_RUN_AS_NODE` (VS Code's integrated terminal does), unset it first, or Electron will start as plain Node.
 
-## Test
+### Test
 
 ```
 npm run typecheck
@@ -122,7 +192,7 @@ Run vitest from PowerShell or cmd: it fails from Git Bash's lowercase `c:\` work
 
 The E2E suite needs internet (live monkeytype.com, as a guest) and takes about 9 minutes. It launches the app with `WWC_TEST=1`. In that mode windows render off-screen without a taskbar entry or focus (`WWC_TEST_VISIBLE=1` shows them), and `WWC_USER_DATA` points to a throwaway profile, so tests never touch your data or login. Test-only knobs: `WWC_TUNING` (JSON override of the tuning) and `WWC_CLOCK_OFFSET_MS` (to reach a next-day follow-up). The suite regenerates `docs/screenshots/`.
 
-## Build
+### Package
 
 ```
 npm run dist           # NSIS installer in release/
@@ -139,15 +209,6 @@ Symptoms: no Coach row on results, no Coach button, or a practice round failing 
 2. `docs/monkeytype-dom.md` records the markup the app was verified against, including what the app adds to the page.
 3. If the result screen changes shape, the row falls back to a card of its own beside the result instead of disappearing.
 4. Re-run `test/e2e/launch.spec.ts` (header, ads, panel), `capture.spec.ts` (capture, record) and `practice.spec.ts` (custom text flow).
-
-## Known limitations
-
-- Layout emulation inside Monkeytype (its `layout` setting) changes which character a key produces, so tests typed with it are kept in their own profile and their per-key data may be off.
-- Quote mode has no corpus frequencies: its diagnosis weights use observed frequencies.
-- Practice rounds and the retest abandon a test in progress, and a practice round reloads the Monkeytype page.
-- The retest can only set standard lengths (time 15/30/60/120, words 10/25/50/100, quote groups) and needs Monkeytype on the profile's language; otherwise it says what to switch.
-- The first practice round needs internet to download the word lists; after that they are cached.
-- Windows only, unsigned installer.
 
 ## Project layout
 
